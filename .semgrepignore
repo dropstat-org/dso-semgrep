@@ -1,0 +1,7 @@
+# Semgrep ignore patterns for demo-api
+# Format: files or patterns to exclude, one per line
+
+# Example — uncomment to apply:
+# tests/
+# **/*.test.py
+# scripts/admin_only.py  # reviewed manually, false positive
