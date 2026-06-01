@@ -1,7 +1,10 @@
-# Semgrep ignore patterns for demo-api
-# Format: files or patterns to exclude, one per line
-
-# Example — uncomment to apply:
+# Semgrep exceptions for gha-demo-api-ecs
+# Repo: dropstat-org/gha-demo-api-ecs
+# Branch: release/gha-demo-api-ecs
+#
+# Format: files or glob patterns to exclude, one per line.
+# The pipeline picks this up automatically on every run.
+#
+# Example:
 # tests/
 # **/*.test.py
-# scripts/admin_only.py  # reviewed manually, false positive
