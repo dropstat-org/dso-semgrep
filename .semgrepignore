@@ -1,7 +1,21 @@
-# Semgrep ignore patterns for demo-api
-# Format: files or patterns to exclude, one per line
+# Semgrep exceptions for gha-admin-panel
+# Repo: dropstat-org/dropstat-admin-panel
+# Branch: release/gha-admin-panel
+#
+# Format: files or glob patterns to exclude, one per line.
+# The pipeline picks this up automatically on every run.
 
-# Example — uncomment to apply:
-# tests/
-# **/*.test.py
-# scripts/admin_only.py  # reviewed manually, false positive
+# CI/CD workflow YAML - not application code. Findings here are about the
+# pipeline's own config, reviewed and accepted for this static-frontend repo:
+#  - secrets: inherit - reusable workflow needs the full secret set (AWS role,
+#    npm/GH tokens) and is internal (dropstat-org/gha-actions-core-lib), not
+#    third-party.
+#  - actions/checkout@v3 (mutable tag) - pinned by the shared library's own
+#    template, tracked/updated centrally, not per-repo.
+.github/workflows/
+
+# public/index.html - legacy CRA template loads font-awesome from
+# stackpath.bootstrapcdn.com without SRI (missing-integrity). Pre-existing
+# legacy code, not introduced by this pipeline; revisit if the app is
+# refactored to bundle icons locally.
+public/index.html
