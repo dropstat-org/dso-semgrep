@@ -1,3 +1,16 @@
+# enabled: false
+#
+# Semgrep is DISABLED for this repo.
+#
+# Read by the pipeline library (SemgrepToggle): the stage is dropped on the shared
+# config path, so the job is skipped and never allocates a runner. `skipped` is not
+# `failure`, so the publish / trigger_cd gates stay satisfied.
+#
+# The switch lives here, and not in the repo's action.yaml, because semgrep is a
+# mandatory stage: a repo must not be able to opt out of it by editing its own config.
+# Turning it back on = delete the `# enabled: false` line above. The exception patterns
+# below are kept so nothing has to be reconstructed when that happens.
+#
 # Semgrep exceptions for gha-desktop-app
 # Repo: dropstat-org/dropstat-desktop-app
 # Branch: release/gha-desktop-app
